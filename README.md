@@ -16,7 +16,7 @@ Make karaoke videos on your own computer: add a song, get the lyrics timed autom
 
 ## Install (Windows 10/11)
 
-1. Go to the [**Releases**](../../releases) page and download `KaraokeStudio_Installer.zip`.
+1. Go to the [**Releases**](../../releases) page and download `KaraokeStudio_Installer.1.zip`.
 2. Right-click the zip → **Extract All**.
 3. Double-click **Install.bat** and wait for "Setup complete" (needs internet; 10–30 minutes the first time).
 4. Open **Karaoke Studio** from your Desktop.
