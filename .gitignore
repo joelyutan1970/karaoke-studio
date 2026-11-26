@@ -1,0 +1,4 @@
+venv/
+karaoke_work/
+__pycache__/
+*.pyc

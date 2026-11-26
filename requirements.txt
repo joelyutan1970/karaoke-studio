@@ -1,0 +1,9 @@
+streamlit>=1.37
+numpy
+Pillow
+imageio-ffmpeg
+whisper-timestamped
+
+# Optional: vocal removal
+# audio-separator
+# onnxruntime
