@@ -13,7 +13,8 @@ set "KARAOKE_WORK_DIR=%~dp0karaoke_work"
 echo Starting Karaoke Studio... your web browser will open in a moment.
 echo.
 echo Keep this window open while you use the app. Close it to stop the app.
+echo (If Karaoke Studio is already open in another black window, just use that one.)
 echo Your finished videos are saved in the "karaoke_work\outputs" folder.
 echo.
-"venv\Scripts\python.exe" -m streamlit run app.py --server.port 8501 --server.maxUploadSize 1024 --browser.gatherUsageStats false
+"venv\Scripts\python.exe" -m streamlit run app.py --server.address localhost --server.maxUploadSize 1024 --browser.gatherUsageStats false
 pause

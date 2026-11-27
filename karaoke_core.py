@@ -41,6 +41,33 @@ LOCK_PATH = JOBS_DIR / "render.lock"
 for _d in (WORK_DIR, JOBS_DIR, OUTPUTS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
+def ensure_ffmpeg_on_path():
+    """
+    Whisper and audio-separator call a program literally named "ffmpeg". If the computer has none,
+    make one available from the copy bundled with imageio-ffmpeg (copied once into karaoke_work/bin).
+    """
+    if shutil.which("ffmpeg"):
+        return
+    try:
+        import imageio_ffmpeg
+        source = Path(imageio_ffmpeg.get_ffmpeg_exe())
+        bindir = WORK_DIR / "bin"
+        bindir.mkdir(parents=True, exist_ok=True)
+        target = bindir / ("ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+        if not target.exists():
+            tmp = target.with_name(target.name + ".tmp")
+            shutil.copy2(source, tmp)
+            if os.name != "nt":
+                tmp.chmod(0o755)
+            os.replace(tmp, target)
+        os.environ["PATH"] = str(bindir) + os.pathsep + os.environ.get("PATH", "")
+    except Exception:
+        pass  # rendering still works through get_ffmpeg(); only AI transcription would be affected
+
+
+
+ensure_ffmpeg_on_path()
+
 ACTIVE = ("queued", "running")
 NO_WINDOW = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
 
